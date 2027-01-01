@@ -321,7 +321,7 @@ class InversionNet(BaseModel):
         import torch  # only needed for weight conversion
 
         self._build()
-        state_dict = torch.load(pth_path, map_location="cpu", weights_only=True)
+        state_dict = torch.load(pth_path, map_location="cpu", weights_only=True)  # nosemgrep: trailofbits.python.pickles-in-pytorch.pickles-in-pytorch
         load_torch_state_dict(self, state_dict)
 
     def custom_load_weights(self, preset, backend="keras", **kwargs):
